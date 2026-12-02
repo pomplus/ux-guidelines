@@ -1,0 +1,333 @@
+/*
+ * pom+ UX guidelines 0.1.0: the design tokens as CSS custom properties.
+ *
+ * Copy this file into the app unchanged. Style only through these properties (guidelines/02-colour.md): never a raw
+ * colour value, never a colour from a framework's palette.
+ *
+ * Source of truth: base.tokens.json, light.tokens.json and dark.tokens.json next to this file. This file is derived
+ * from them by hand; tokens/README.md lists how a token path becomes a property name. The values are those of the
+ * reference implementation, lotsee 0.6.0 at commit ffdc458 (src/styles/index.css). Three colour roles are not in the
+ * reference: --knob names its white switch knob; --danger-strong and --danger-fg are provisional (OPEN-QUESTIONS.md,
+ * G-1) and give the danger button a fill that its text reaches 4.5:1 on.
+ *
+ * A token «at N %» in the guidelines is color-mix(in oklab, var(--token) N%, transparent): see tokens/README.md.
+ *
+ * Theme model (guidelines/14-theming.md):
+ * - The light theme is the default on :root.
+ * - The dark theme follows the operating system unless <html data-theme="light"> forces light, and
+ *   <html data-theme="dark"> forces dark. The two dark blocks below are identical: change both.
+ * - Values that are the same in both themes are set once, in the light block.
+ */
+
+/* Theme-independent tokens (base.tokens.json) */
+:root {
+  /* Typefaces: self-hosted variable fonts. These family names are the ones the Fontsource packages register. */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* The only three weights in UI text */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Type scale */
+  --font-size-11: 11px;
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-15: 15px;
+  --font-size-16: 16px;
+  --font-size-24: 24px;
+  --font-size-28: 28px;
+
+  /* Fixed line heights (12/16, 14/20, code 24, 24/32, 28/36) and relative ones (multiples of the font size) */
+  --font-line-height-16: 16px;
+  --font-line-height-20: 20px;
+  --font-line-height-24: 24px;
+  --font-line-height-32: 32px;
+  --font-line-height-36: 36px;
+  --font-leading-tight: 1.25;
+  --font-leading-snug: 1.375;
+  --font-leading-normal: 1.5;
+  --font-leading-relaxed: 1.625;
+
+  /* Letter spacing: tight for titles and KPI values, wide for uppercase micro labels */
+  --font-tracking-tight: -0.025em;
+  --font-tracking-wide: 0.025em;
+
+  /* Spacing: 4 px grid with 2 px fine steps */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Heights of buttons, inputs and selects; icon buttons are squares of the same size */
+  --size-control-sm: 32px;
+  --size-control-md: 36px;
+  --size-control-lg: 44px;
+
+  /* Icon sizes */
+  --size-icon-12: 12px;
+  --size-icon-14: 14px;
+  --size-icon-16: 16px;
+  --size-icon-18: 18px;
+  --size-icon-20: 20px;
+  --size-icon-24: 24px;
+
+  /* The app frame. The phone navigation is min(var(--size-mobile-nav), 85vw) wide. */
+  --size-topbar: 56px;
+  --size-demo-banner: 32px;
+  --size-sidebar: 248px;
+  --size-rail: 72px;
+  --size-mobile-nav: 300px;
+  --size-content-max: 1400px;
+
+  /* Drawer widths from 640 px (full width below) and dialog widths */
+  --size-drawer-sm: 384px;
+  --size-drawer-md: 448px;
+  --size-drawer-lg: 576px;
+  --size-drawer-xl: 768px;
+  --size-dialog-sm: 384px;
+  --size-dialog-md: 512px;
+  --size-dialog-lg: 672px;
+
+  /* Corner radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* Layers (z-index); values below 20 are local to a component */
+  --z-sticky: 20;
+  --z-topbar: 30;
+  --z-sidebar: 40;
+  --z-menu: 50;
+  --z-sheet: 90;
+  --z-drawer: 100;
+  --z-dialog: 110;
+  --z-dialog-sheet: 120;
+  --z-popover: 160;
+  --z-tooltip: 200;
+  --z-toast: 300;
+  --z-progress: 400;
+  --z-splash: 450;
+  --z-skip-link: 500;
+
+  /* Motion (guidelines/09-motion.md) */
+  --duration-exit: 100ms;
+  --duration-tooltip: 120ms;
+  --duration-popup: 140ms;
+  --duration-control: 150ms;
+  --duration-scrim: 180ms;
+  --duration-layout: 200ms;
+  --duration-enter: 220ms;
+  --duration-enter-section: 280ms;
+  --duration-stagger: 50ms;
+  --duration-tooltip-delay: 350ms;
+  --duration-count-up: 700ms;
+  --duration-gauge: 800ms;
+  --duration-sweep: 1200ms;
+  --duration-shimmer: 1600ms;
+  --duration-toast: 4000ms;
+  --duration-toast-error: 6500ms;
+  --easing-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --easing-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* Light theme, the default (light.tokens.json) */
+:root {
+  color-scheme: light;
+
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --surface-3: #e6e9ed;
+  /* The knob of a switch: white in both themes. */
+  --knob: #ffffff;
+  --overlay: rgb(10 12 16 / 0.4);
+  --border: #e2e5e9;
+  --border-strong: #ccd2d9;
+  --fg: #0b0d10;
+  --fg-muted: #586170;
+  /* Hints, deltas, table headers, axis labels: at least 4.5:1 on bg, surface and surface-2. */
+  --fg-subtle: #636b77;
+  /* Decorative glyphs only (separators, chevrons): never information. */
+  --fg-faint: #8a929e;
+
+  /* pom+ green. Green text is always --accent-text, never --accent. */
+  --accent: #12d268;
+  --accent-hover: #0fbf5e;
+  --accent-fg: #03210e;
+  --accent-text: #067535;
+  --accent-soft: rgb(18 210 104 / 0.12);
+  /* Focus: opaque in the light theme, so the ring reaches 3:1 against bg, surface and surface-2. */
+  --accent-ring: #098f43;
+  --focus-outline: var(--accent-ring);
+
+  /* Status: the plain colour for fills, bars, dots and borders; *-text for text; *-soft as a tint behind *-text. */
+  --danger: #e5484d;
+  --danger-soft: rgb(229 72 77 / 0.1);
+  --danger-text: #b82a33;
+  /* Provisional (G-1): a danger fill that carries text, the same in both themes, and the text on it (6.15:1). */
+  --danger-strong: #b82a33;
+  --danger-fg: #ffffff;
+  --warning: #f5a524;
+  --warning-soft: rgb(245 165 36 / 0.14);
+  --warning-text: #955400;
+  --info: #3b82f6;
+  --info-soft: rgb(59 130 246 / 0.1);
+  --info-text: #1d5fd6;
+
+  /* Logos and app marks: the letters follow the theme, the green stays (guidelines/15-branding.md). */
+  --logo-pom: #000000;
+  --logo-plus: #12d268;
+
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(16 24 40 / 0.08), 0 2px 4px -2px rgb(16 24 40 / 0.05);
+  --shadow-lg: 0 18px 40px -12px rgb(16 24 40 / 0.18), 0 6px 12px -6px rgb(16 24 40 / 0.08);
+  --glow-accent: 0 0 0 1px rgb(18 210 104 / 0.35), 0 8px 28px -8px rgb(18 210 104 / 0.45);
+}
+
+/* Dark theme, following the operating system (dark.tokens.json). Keep identical to the block after it. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #08090b;
+    --surface: #0f1114;
+    --surface-2: #15181c;
+    --surface-3: #1c2025;
+    --overlay: rgb(0 0 0 / 0.6);
+    --border: #22262d;
+    --border-strong: #313741;
+    --fg: #eceff3;
+    --fg-muted: #9aa3ae;
+    --fg-subtle: #808996;
+    --fg-faint: #6a7280;
+    --accent-hover: #2ee07f;
+    --accent-text: #34e283;
+    --accent-soft: rgb(18 210 104 / 0.14);
+    --accent-ring: rgb(18 210 104 / 0.5);
+    --focus-outline: var(--accent);
+    --danger-soft: rgb(229 72 77 / 0.16);
+    --danger-text: #ff6f74;
+    --warning-soft: rgb(245 165 36 / 0.16);
+    --warning-text: #fbbf4a;
+    --info-soft: rgb(59 130 246 / 0.16);
+    --info-text: #6ea8ff;
+    --logo-pom: #ffffff;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 14px -2px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 20px 44px -12px rgb(0 0 0 / 0.7), 0 6px 12px -6px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* Dark theme, forced with <html data-theme="dark"> (dark.tokens.json). Keep identical to the block before it. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #08090b;
+  --surface: #0f1114;
+  --surface-2: #15181c;
+  --surface-3: #1c2025;
+  --overlay: rgb(0 0 0 / 0.6);
+  --border: #22262d;
+  --border-strong: #313741;
+  --fg: #eceff3;
+  --fg-muted: #9aa3ae;
+  --fg-subtle: #808996;
+  --fg-faint: #6a7280;
+  --accent-hover: #2ee07f;
+  --accent-text: #34e283;
+  --accent-soft: rgb(18 210 104 / 0.14);
+  --accent-ring: rgb(18 210 104 / 0.5);
+  --focus-outline: var(--accent);
+  --danger-soft: rgb(229 72 77 / 0.16);
+  --danger-text: #ff6f74;
+  --warning-soft: rgb(245 165 36 / 0.16);
+  --warning-text: #fbbf4a;
+  --info-soft: rgb(59 130 246 / 0.16);
+  --info-text: #6ea8ff;
+  --logo-pom: #ffffff;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 14px -2px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 20px 44px -12px rgb(0 0 0 / 0.7), 0 6px 12px -6px rgb(0 0 0 / 0.5);
+}
+
+/*
+ * Base rules that make the tokens work, as in the reference (src/styles/index.css). They sit in the cascade layer
+ * «base», so the app's own styles win over them; in a Tailwind 4 app they join Tailwind's base layer.
+ */
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /*
+   * Theme switch (guidelines/14-theming.md): the app adds the class «theme-switching» to <html> while it changes the
+   * theme and removes it after the next painted frame, so every colour flips in the same frame. Where the browser
+   * supports view transitions and motion is allowed, one cross-fade softens the switch.
+   */
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--duration-scrim);
+    animation-timing-function: ease;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--fg);
+  }
+
+  /* Keyboard focus: 2 px outline, 2 px away from the element. */
+  :focus-visible {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 2px;
+    border-radius: var(--radius-md);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  /* Monospace: slashed zero, no ligatures (ids and code read exactly as typed). */
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-feature-settings: 'zero', 'calt' 0;
+  }
+}
+
+/* Reduced motion (guidelines/09-motion.md): nothing travels, turns or loops. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

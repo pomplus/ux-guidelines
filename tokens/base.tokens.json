@@ -1,0 +1,475 @@
+{
+  "$description": "pom+ UX guidelines 0.1.0: theme-independent tokens (type, space, sizes, radii, layers, motion, breakpoints, the brand green). Values of the reference implementation, lotsee 0.6.0 at commit ffdc458. Format: Design Tokens Format Module 2025.10.",
+  "font": {
+    "$description": "Typefaces, weights, sizes, line heights and letter spacing (guidelines/03-typography.md).",
+    "sans": {
+      "$type": "fontFamily",
+      "$value": ["Inter Variable", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+      "$description": "UI typeface: Inter (variable font), self-hosted. 'Inter Variable' is the family name the Fontsource package @fontsource-variable/inter registers. Body text turns on the OpenType features cv11, ss01 and ss03 (tokens.css). Provisional: G-3."
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": ["JetBrains Mono Variable", "ui-monospace", "Cascadia Code", "Consolas", "monospace"],
+      "$description": "Identifiers, code, file names and technical values: JetBrains Mono (variable font), self-hosted ('JetBrains Mono Variable' is the Fontsource family name). OpenType: slashed zero on (zero), ligatures off (calt 0) (tokens.css). Provisional: G-3."
+    },
+    "logotype": {
+      "$type": "fontFamily",
+      "$value": ["Azeret Mono"],
+      "$description": "Build-time input only: app logotypes are outlined from Azeret Mono Medium (500). Never loaded by an app, never live text. Provisional: G-6."
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$description": "The only three weights in UI text. No bold (700).",
+      "normal": {
+        "$value": 400,
+        "$description": "Body text."
+      },
+      "medium": {
+        "$value": 500,
+        "$description": "Labels, buttons, navigation entries, badges, table headers."
+      },
+      "semibold": {
+        "$value": 600,
+        "$description": "Page, section, card and dialog titles; KPI values."
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "The type scale. Pair each size with the line height its description names.",
+      "11": {
+        "$value": { "value": 11, "unit": "px" },
+        "$description": "Micro labels and counts (500). Section labels add uppercase and tracking wide."
+      },
+      "12": {
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "Meta text, hints, table headers, eyebrows, badges; line height 16 px."
+      },
+      "13": {
+        "$value": { "value": 13, "unit": "px" },
+        "$description": "Dense body text, small controls, field labels (500), tabs, breadcrumbs."
+      },
+      "14": {
+        "$value": { "value": 14, "unit": "px" },
+        "$description": "Body text, medium controls, navigation entries, menu items; line height 20 px."
+      },
+      "15": {
+        "$value": { "value": 15, "unit": "px" },
+        "$description": "Card and section titles (600, leading tight); page descriptions (leading relaxed); large controls."
+      },
+      "16": {
+        "$value": { "value": 16, "unit": "px" },
+        "$description": "Dialog and drawer titles (600, leading tight)."
+      },
+      "24": {
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "Page title (h1) below 640 px: 600, tracking tight, line height 32 px."
+      },
+      "28": {
+        "$value": { "value": 28, "unit": "px" },
+        "$description": "Page title (h1) from 640 px and KPI values: 600, tracking tight, line height 36 px."
+      }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$description": "Fixed line heights, paired with a font size.",
+      "16": {
+        "$value": { "value": 16, "unit": "px" },
+        "$description": "With font size 12."
+      },
+      "20": {
+        "$value": { "value": 20, "unit": "px" },
+        "$description": "With font size 14, and single-line labels in chips, tabs, toasts and counts."
+      },
+      "24": {
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "Code blocks, with 12.5 px text, a size without a token in 0.1.0 (guidelines/03-typography.md)."
+      },
+      "32": {
+        "$value": { "value": 32, "unit": "px" },
+        "$description": "With font size 24 (page title below 640 px)."
+      },
+      "36": {
+        "$value": { "value": 36, "unit": "px" },
+        "$description": "With font size 28 (page title from 640 px, KPI values)."
+      }
+    },
+    "leading": {
+      "$type": "number",
+      "$description": "Relative line heights: multiples of the font size (CSS unitless line-height).",
+      "tight": {
+        "$value": 1.25,
+        "$description": "Titles."
+      },
+      "snug": {
+        "$value": 1.375,
+        "$description": "Tooltips and compact multi-line labels."
+      },
+      "normal": {
+        "$value": 1.5,
+        "$description": "The default for body text."
+      },
+      "relaxed": {
+        "$value": 1.625,
+        "$description": "Descriptions and running text."
+      }
+    },
+    "tracking": {
+      "$type": "number",
+      "$description": "Letter spacing in em (multiples of the font size). A number, because DTCG dimensions allow only px and rem.",
+      "tight": {
+        "$value": -0.025,
+        "$description": "Titles and KPI values (CSS -0.025em)."
+      },
+      "wide": {
+        "$value": 0.025,
+        "$description": "Uppercase micro labels: eyebrows, navigation section labels, menu group labels (CSS 0.025em)."
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing on a 4 px grid, with 2, 6, 10 and 14 for fine steps (guidelines/04-space-shape-elevation.md).",
+    "2": {
+      "$value": { "value": 2, "unit": "px" }
+    },
+    "4": {
+      "$value": { "value": 4, "unit": "px" }
+    },
+    "6": {
+      "$value": { "value": 6, "unit": "px" }
+    },
+    "8": {
+      "$value": { "value": 8, "unit": "px" }
+    },
+    "10": {
+      "$value": { "value": 10, "unit": "px" }
+    },
+    "12": {
+      "$value": { "value": 12, "unit": "px" },
+      "$description": "Gaps in KPI grids on phones."
+    },
+    "14": {
+      "$value": { "value": 14, "unit": "px" }
+    },
+    "16": {
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "Page padding on phones, gaps between sections, stat tile padding on phones."
+    },
+    "20": {
+      "$value": { "value": 20, "unit": "px" },
+      "$description": "Card, dialog and drawer padding."
+    },
+    "24": {
+      "$value": { "value": 24, "unit": "px" },
+      "$description": "Page padding from 640 px, space below the page header."
+    },
+    "32": {
+      "$value": { "value": 32, "unit": "px" },
+      "$description": "Page padding from 1024 px."
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "$description": "Fixed sizes of controls, icons and the app frame (guidelines/04-space-shape-elevation.md, guidelines/05-layout.md).",
+    "control": {
+      "$description": "Height of buttons, inputs and selects; icon buttons are squares of the same size.",
+      "sm": {
+        "$value": { "value": 32, "unit": "px" },
+        "$description": "Small: 13 px text, 14 px icons."
+      },
+      "md": {
+        "$value": { "value": 36, "unit": "px" },
+        "$description": "Medium, the default: 14 px text, 16 px icons; also navigation entries."
+      },
+      "lg": {
+        "$value": { "value": 44, "unit": "px" },
+        "$description": "Large: 15 px text, 18 px icons (20 px in icon buttons)."
+      }
+    },
+    "icon": {
+      "$description": "Icon sizes (guidelines/10-icons.md).",
+      "12": {
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "Inside small badges and small chips."
+      },
+      "14": {
+        "$value": { "value": 14, "unit": "px" },
+        "$description": "Small buttons, chips, breadcrumbs, medium badges, the demo banner."
+      },
+      "16": {
+        "$value": { "value": 16, "unit": "px" },
+        "$description": "Medium buttons, menus, inputs, section titles, icons in small icon buttons."
+      },
+      "18": {
+        "$value": { "value": 18, "unit": "px" },
+        "$description": "Navigation entries, medium icon buttons, large buttons, toasts."
+      },
+      "20": {
+        "$value": { "value": 20, "unit": "px" },
+        "$description": "Large icon buttons, the page icon tile, empty states in small form."
+      },
+      "24": {
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "Empty states."
+      }
+    },
+    "topbar": {
+      "$value": { "value": 56, "unit": "px" },
+      "$description": "Height of the sticky top bar and of the sidebar header."
+    },
+    "demo-banner": {
+      "$value": { "value": 32, "unit": "px" },
+      "$description": "Height of the demo banner above the top bar (guidelines/16-demo-and-simulated-data.md)."
+    },
+    "sidebar": {
+      "$value": { "value": 248, "unit": "px" },
+      "$description": "Width of the sidebar from 1024 px."
+    },
+    "rail": {
+      "$value": { "value": 72, "unit": "px" },
+      "$description": "Width of the collapsed sidebar (icon rail)."
+    },
+    "mobile-nav": {
+      "$value": { "value": 300, "unit": "px" },
+      "$description": "Width of the phone and tablet navigation panel, at most 85 % of the viewport: min(300px, 85vw)."
+    },
+    "content-max": {
+      "$value": { "value": 1400, "unit": "px" },
+      "$description": "Maximum width of the main content and of the top bar row."
+    },
+    "drawer": {
+      "$description": "Widths of detail drawers from 640 px; below 640 px a drawer takes the full width.",
+      "sm": {
+        "$value": { "value": 384, "unit": "px" },
+        "$description": "Small drawer."
+      },
+      "md": {
+        "$value": { "value": 448, "unit": "px" },
+        "$description": "Medium drawer."
+      },
+      "lg": {
+        "$value": { "value": 576, "unit": "px" },
+        "$description": "Large drawer."
+      },
+      "xl": {
+        "$value": { "value": 768, "unit": "px" },
+        "$description": "Extra large drawer."
+      }
+    },
+    "dialog": {
+      "$description": "Maximum widths of dialogs.",
+      "sm": {
+        "$value": { "value": 384, "unit": "px" },
+        "$description": "Small dialog: confirmations."
+      },
+      "md": {
+        "$value": { "value": 512, "unit": "px" },
+        "$description": "Medium dialog, the default."
+      },
+      "lg": {
+        "$value": { "value": 672, "unit": "px" },
+        "$description": "Large dialog."
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Corner radii (guidelines/04-space-shape-elevation.md). Names and values match Tailwind 4 (rounded-sm … rounded-2xl).",
+    "sm": {
+      "$value": { "value": 4, "unit": "px" },
+      "$description": "Inline code and text links."
+    },
+    "md": {
+      "$value": { "value": 6, "unit": "px" },
+      "$description": "Focus outlines, segment pills, the top corners of tabs, skeleton blocks, small buttons inside chips."
+    },
+    "lg": {
+      "$value": { "value": 8, "unit": "px" },
+      "$description": "Buttons, inputs, navigation entries, menu items, chips and tooltips."
+    },
+    "xl": {
+      "$value": { "value": 12, "unit": "px" },
+      "$description": "Cards, menus, toasts, list containers, popovers and icon tiles."
+    },
+    "2xl": {
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "Dialogs and other large floating panels."
+    },
+    "full": {
+      "$value": { "value": 9999, "unit": "px" },
+      "$description": "Pills: badges, filter chips, avatars, switches, progress tracks."
+    }
+  },
+  "z": {
+    "$type": "number",
+    "$description": "Layers (z-index), one scale for every app (guidelines/04-space-shape-elevation.md). Values below 20 are local to a component.",
+    "sticky": {
+      "$value": 20,
+      "$description": "Sticky bars inside a page: section navigation, form footers."
+    },
+    "topbar": {
+      "$value": 30,
+      "$description": "The sticky top bar; bars that float over the content, such as the bulk action bar."
+    },
+    "sidebar": {
+      "$value": 40,
+      "$description": "The sidebar; floating page controls (back to top, bottom bars); popups anchored in the page."
+    },
+    "menu": {
+      "$value": 50,
+      "$description": "Menus and suggestion lists."
+    },
+    "sheet": {
+      "$value": 90,
+      "$description": "Bottom sheets a page opens itself."
+    },
+    "drawer": {
+      "$value": 100,
+      "$description": "Drawers and the phone navigation."
+    },
+    "dialog": {
+      "$value": 110,
+      "$description": "Dialogs."
+    },
+    "dialog-sheet": {
+      "$value": 120,
+      "$description": "Sheets that open over a dialog or drawer."
+    },
+    "popover": {
+      "$value": 160,
+      "$description": "Popovers (explanation panels next to their button)."
+    },
+    "tooltip": {
+      "$value": 200,
+      "$description": "Tooltips."
+    },
+    "toast": {
+      "$value": 300,
+      "$description": "Toasts."
+    },
+    "progress": {
+      "$value": 400,
+      "$description": "The 2 px top progress bar."
+    },
+    "splash": {
+      "$value": 450,
+      "$description": "A splash screen, where an app has one."
+    },
+    "skip-link": {
+      "$value": 500,
+      "$description": "The «Skip to content» link while it has focus."
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "$description": "Motion durations and timings (guidelines/09-motion.md). With reduced motion, nothing travels, turns or loops.",
+    "exit": {
+      "$value": { "value": 100, "unit": "ms" },
+      "$description": "Menus and popups closing (tooltips and suggestion lists 80 ms, dialogs 120 ms)."
+    },
+    "tooltip": {
+      "$value": { "value": 120, "unit": "ms" },
+      "$description": "A tooltip appearing."
+    },
+    "popup": {
+      "$value": { "value": 140, "unit": "ms" },
+      "$description": "A menu or suggestion list appearing."
+    },
+    "control": {
+      "$value": { "value": 150, "unit": "ms" },
+      "$description": "Colour, border and shadow changes of controls (hover, focus, checked)."
+    },
+    "scrim": {
+      "$value": { "value": 180, "unit": "ms" },
+      "$description": "The scrim behind a drawer fading in (behind a dialog 160 ms); the one cross-fade of a theme or language switch."
+    },
+    "layout": {
+      "$value": { "value": 200, "unit": "ms" },
+      "$description": "Sidebar width, content padding and the lift of an interactive card."
+    },
+    "enter": {
+      "$value": { "value": 220, "unit": "ms" },
+      "$description": "A one-off entrance: fade in with a 6 px rise."
+    },
+    "enter-section": {
+      "$value": { "value": 280, "unit": "ms" },
+      "$description": "Sections and tiles entering one after the other: fade in with an 8 px rise."
+    },
+    "stagger": {
+      "$value": { "value": 50, "unit": "ms" },
+      "$description": "Delay between children entering one after the other (sections 60 ms)."
+    },
+    "tooltip-delay": {
+      "$value": { "value": 350, "unit": "ms" },
+      "$description": "Hover delay before a tooltip opens; keyboard focus opens it at once."
+    },
+    "count-up": {
+      "$value": { "value": 700, "unit": "ms" },
+      "$description": "A number counting to its new value."
+    },
+    "gauge": {
+      "$value": { "value": 800, "unit": "ms" },
+      "$description": "A gauge or meter filling."
+    },
+    "sweep": {
+      "$value": { "value": 1200, "unit": "ms" },
+      "$description": "One sweep of an indeterminate progress bar (the 2 px top progress bar: 1100 ms)."
+    },
+    "shimmer": {
+      "$value": { "value": 1600, "unit": "ms" },
+      "$description": "One cycle of the skeleton shimmer."
+    },
+    "toast": {
+      "$value": { "value": 4000, "unit": "ms" },
+      "$description": "Time before a toast closes by itself; paused while it is hovered or focused."
+    },
+    "toast-error": {
+      "$value": { "value": 6500, "unit": "ms" },
+      "$description": "Time before an error toast closes by itself."
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "$description": "Easing curves (guidelines/09-motion.md).",
+    "out": {
+      "$value": [0.16, 1, 0.3, 1],
+      "$description": "Entrances and moves: things arriving, opening or changing place."
+    },
+    "in-out": {
+      "$value": [0.45, 0, 0.55, 1],
+      "$description": "Looping sweeps, such as indeterminate progress."
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Viewport widths (min-width) where layouts change (guidelines/05-layout.md). CSS custom properties do not work in media queries, so tokens.css does not carry them.",
+    "sm": {
+      "$value": { "value": 640, "unit": "px" },
+      "$description": "Page actions move next to the title; drawers stop taking the full width."
+    },
+    "md": {
+      "$value": { "value": 768, "unit": "px" },
+      "$description": "Tables appear as tables instead of cards."
+    },
+    "lg": {
+      "$value": { "value": 1024, "unit": "px" },
+      "$description": "The sidebar appears; below it, the navigation opens from a menu button."
+    },
+    "xl": {
+      "$value": { "value": 1280, "unit": "px" },
+      "$description": "Wide desktop."
+    },
+    "2xl": {
+      "$value": { "value": 1536, "unit": "px" },
+      "$description": "Extra wide desktop."
+    }
+  },
+  "brand": {
+    "$description": "Brand values (guidelines/15-branding.md).",
+    "green": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.0706, 0.8235, 0.4078], "hex": "#12d268" },
+      "$description": "pom+ green, the brand value behind color.accent and color.logo-plus. In UI code use those role tokens, and color.accent-text for green text. Provisional: G-4."
+    }
+  }
+}
